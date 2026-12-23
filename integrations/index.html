@@ -19,14 +19,14 @@
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Built-In Integrations Support for your Cloud Native Infrastructure and Apps" />
 <meta name="twitter:description" property="og:description" content="Built-In Integrations Support for your Cloud Native Infrastructure and Apps" />
-<link rel="canonical" href="https://meshery.io/integrations" />
-<meta property="og:url" content="https://meshery.io/integrations" />
+<link rel="canonical" href="https://meshery.io/integrations/" />
+<meta property="og:url" content="https://meshery.io/integrations/" />
 <meta property="og:site_name" content="Meshery" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Integrations" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"The Meshery Authors"},"description":"Built-In Integrations Support for your Cloud Native Infrastructure and Apps","headline":"Integrations","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://meshery.io/assets/images/logos/meshery-gradient.png"},"name":"The Meshery Authors"},"url":"https://meshery.io/integrations"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"The Meshery Authors"},"description":"Built-In Integrations Support for your Cloud Native Infrastructure and Apps","headline":"Integrations","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://meshery.io/assets/images/logos/meshery-gradient.png"},"name":"The Meshery Authors"},"url":"https://meshery.io/integrations/"}</script>
 <!-- End Jekyll SEO tag -->
  <link type="application/atom+xml" rel="alternate" href="https://meshery.io/feed.xml" title="Meshery" /> 
     <link
@@ -689,6 +689,37 @@
     color: #000000;
   }
 
+  #search {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  #integration-search {
+    width: 320px;
+    max-width: 90%;
+    height: 40px;
+    padding: 8px 14px;
+    border: 2px solid var(--brand-color-secondary);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--color-primary-light);
+    color: var(--color-secondary-dark);
+    outline: none;
+  }
+
+  #integration-search:focus-visible {
+    box-shadow: 0 0 0 3px var(--brand-color-secondary-50);
+  }
+
+  #search-status {
+    min-height: 24px;
+    margin: 4px 0 0;
+  }
+
+  .element--dimmed {
+    opacity: 0.15;
+  }
+
   .loader {
     position: absolute;
     top: 0;
@@ -749,6 +780,16 @@
     <button id="helix">HELIX</button>
     <button id="grid">GRID</button>
     <button id="list" onclick="window.open('https://docs.meshery.io/extensions/integrations', '_blank')">LIST</button>
+  </div>
+  <div id="search">
+    <input
+      type="search"
+      id="integration-search"
+      placeholder="Search integrations"
+      aria-label="Search integrations"
+      autocomplete="off"
+    />
+    <p id="search-status" aria-live="polite"></p>
   </div>
   <div id="container"><div class="loader"></div></div>
 </div>
@@ -1057,6 +1098,34 @@
       }
     }
 
+    const searchInput = document.getElementById("integration-search");
+    const searchStatus = document.getElementById("search-status");
+    // Names are slugs like "aws-lambda-controller", so "aws lambda" should match too.
+    const normalize = (text) => text.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+    const names = table.map((item) => normalize(item.name));
+
+    function filterIntegrations() {
+      const query = normalize(searchInput.value);
+      let matches = 0;
+
+      objects.forEach((object, i) => {
+        const isMatch = names[i].includes(query);
+        object.element.classList.toggle("element--dimmed", !isMatch);
+        if (isMatch) matches++;
+      });
+
+      if (!query) {
+        searchStatus.textContent = "";
+      } else if (matches === 0) {
+        searchStatus.textContent = "No integrations match your search.";
+      } else {
+        searchStatus.textContent = `${matches} of ${objects.length} integrations`;
+      }
+    }
+
+    searchInput.addEventListener("input", filterIntegrations);
+    filterIntegrations();
+
     window.addEventListener("resize", onWindowResize);
   }
 
@@ -1256,7 +1325,7 @@
 						Run Meshery</a></li>
 				
 				<li><a target="_blank" 
-						href="/integrations
+						href="/integrations/
 " >
 						
 						Integrations</a></li>
@@ -1349,7 +1418,7 @@
 " class="dockerhub-icon" >
 						
 						
-		<svg height="512px" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="comp_x5F_97-docker"><g><rect height="43.193" width="47.506" x="229.999" y="147.225"/><rect height="42.69" width="47.506" x="229.999" y="199.115"/><rect height="43.193" width="47.506" x="173.869" y="147.225"/><rect height="42.691" width="47.507" x="286.2" y="199.043"/><rect height="43.625" width="47.506" x="229.999" y="94.975"/><rect height="43.193" width="47.505" x="117.738" y="147.225"/><rect height="42.691" width="47.506" x="173.869" y="199.043"/><path d="M476.441,219.095c-10.35-6.972-34.21-9.487-52.537-6.036c-2.371-17.249-12.003-32.27-29.538-45.782l-10.062-6.685    l-6.685,10.062c-13.225,19.98-16.817,52.896-2.658,74.602c-6.252,3.377-18.545,7.978-34.786,7.689H27.757    c-6.252,36.511,4.169,83.945,31.624,116.501c26.663,31.551,66.623,47.579,118.872,47.579c113.124,0,196.851-52.104,236.021-146.76    c15.381,0.288,48.584,0.073,65.618-32.483c1.078-1.797,4.743-9.488,6.107-12.291L476.441,219.095z"/><polygon points="109.186,199.043 109.113,199.043 61.68,199.043 61.68,241.734 109.186,241.734   "/><rect height="42.691" width="47.505" x="117.738" y="199.043"/></g></g><g id="Layer_1"/></svg>
+		<svg viewBox="0 0 1251.74 754.67" xmlns="http://www.w3.org/2000/svg"><path d="M1077.76 0c-75.81 0-137.27 61.46-137.27 137.27C940.48 61.46 879.02 0 803.21 0H629.23v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25V0H223.46C100.04 0 0 100.03 0 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43V264h89.46c84.77 0 153.49-68.72 153.49-153.49V0z"/></svg>
 	
 
 						

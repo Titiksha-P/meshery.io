@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://meshery.io/assets/images/logos/meshery-gradient.png" />
 <meta name="twitter:title" content="Meshery - Collaborative Infrastructure Management and Infrastructure as Design CNCF Incubating" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"The Meshery Authors"},"description":"Meshery turns your infrastructure into a shared, relationship-aware model, so every change, whether written by an engineer or suggested by an AI, is visible, validated, and reviewable before it reaches production.","headline":"Meshery - Collaborative Infrastructure Management and Infrastructure as Design CNCF Incubating","image":"https://meshery.io/assets/images/logos/meshery-gradient.png","name":"Meshery","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://meshery.io/assets/images/logos/meshery-gradient.png"},"name":"The Meshery Authors"},"sameAs":["https://github.com/meshery/meshery.io"],"url":"https://meshery.io/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"The Meshery Authors"},"description":"Meshery turns your infrastructure into a shared, relationship-aware model, so every change, whether written by an engineer or suggested by an AI, is visible, validated, and reviewable before it reaches production.","headline":"Meshery - Collaborative Infrastructure Management and Infrastructure as Design CNCF Incubating","image":"https://meshery.io/assets/images/logos/meshery-gradient.png","name":"Meshery","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://meshery.io/assets/images/logos/meshery-gradient.png"},"name":"The Meshery Authors"},"sameAs":["https://github.com/meshery/meshery.io"],"url":"https://meshery.io/"}</script>
 <!-- End Jekyll SEO tag -->
  <link type="application/atom+xml" rel="alternate" href="https://meshery.io/feed.xml" title="Meshery" /> 
     <link
@@ -799,7 +799,7 @@
     <div class="button-container home-integrations-actions">
         <a class="highlight show-all-button toggle-text"
             href="#integrations" aria-controls="integContainer" aria-expanded="false">Show All Integrations</a>
-        <a class="highlight show-all-button" href="/integrations">
+        <a class="highlight show-all-button" href="/integrations/">
             View
             Integrations in 3D</a>
     </div>
@@ -1569,8 +1569,10 @@
         </button>
         <button type="button" class="tooltip platform-option" id="docker"
           aria-label="Docker" aria-expanded="false" aria-controls="docker_code" onclick="displayCode(this.id)">
-          <img id="bounceDocker"
-            src="/assets/images/logos/docker.png" alt=""
+          <img id="bounceDocker" class="logo-dark-light"
+            src="/assets/images/logos/docker-color.svg" alt=""
+            data-logo-for-light="/assets/images/logos/docker-color.svg"
+            data-logo-for-dark="/assets/images/logos/docker-white-silhouette.svg"
             loading="lazy">
           <span class="tooltiptext" aria-hidden="true">Docker User</span>
         </button>
@@ -1714,7 +1716,12 @@ mesheryctl system start"
           <h3>Docker User:</h3>
 
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
 
           <!-- Docker - mesheryctl -->
             <h4>Use mesheryctl</h4>
@@ -1765,7 +1772,12 @@ mesheryctl system start"
           <h3>Kubernetes User:</h3>
 
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
 
             <!-- Kubernetes - mesheryctl -->
             <h4>Use mesheryctl</h4>
@@ -1851,7 +1863,12 @@ mesheryctl system start"
         <div class="innerDiv">
           <h3>Azure Kubernetes Service ( AKS ) User:</h3>
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
           <h4>Use mesheryctl</h4>
             <p class="platform-desc">Authenticate to Azure and configure credentials for your intended AKS cluster using <code>az aks get-credentials --resource-group &lt;resource-group&gt; --name &lt;cluster-name&gt;</code>. Verify the active context using <code>kubectl config current-context</code> and select the intended context using <code>kubectl config use-context &lt;context-name&gt;</code> when necessary. Consult the official <a href="https://learn.microsoft.com/en-us/azure/aks/learn/quick-kubernetes-deploy-cli" target="_blank" rel="noopener noreferrer">AKS setup instructions</a> for more details.</p>
           <div id="start-aks" class="highlight-code">
@@ -1879,7 +1896,12 @@ mesheryctl system start"
         <div class="innerDiv">
           <h3>Minikube User:</h3>
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, or <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
             <h4>Use mesheryctl</h4>
             <div id="start-minikube" class="highlight-code">
                 <code class="code-box">   mesheryctl system config minikube </code>
@@ -1965,7 +1987,11 @@ helm install meshery meshery/meshery --namespace meshery --create-namespace"
 </a>
 
             </div>
-            <p class="platform-note">Learn about <a href="/charts">Meshery's Helm charts</a>. Don't forget to grab a copy of mesheryctl. Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, or <a onclick="displayCode('windows');">Scoop</a>. </p> 
+            <p class="platform-note">Learn about <a href="/charts">Meshery's Helm charts</a>. Don't forget to grab a copy of mesheryctl. Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+or <button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>.
+</p>
 
           </div>
         </div>
@@ -1976,7 +2002,12 @@ helm install meshery meshery/meshery --namespace meshery --create-namespace"
         <div class="innerDiv">
           <h3>Google Kubernetes Engine User:</h3>
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, or <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
             <h4>Using mesheryctl</h4>
             <p class="platform-desc">Authenticate to Google Cloud and configure credentials for your intended GKE cluster using <code>gcloud container clusters get-credentials &lt;cluster-name&gt; --location &lt;region-or-zone&gt;</code>. Verify the active context using <code>kubectl config current-context</code> and select the intended context using <code>kubectl config use-context &lt;context-name&gt;</code> when necessary. Consult the official <a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl" target="_blank" rel="noopener noreferrer">GKE cluster access instructions</a> for more details.</p>
             <div id="start-gke" class="highlight-code">
@@ -2005,7 +2036,12 @@ helm install meshery meshery/meshery --namespace meshery --create-namespace"
           <h3>AWS Elastic Kubernetes Service User:</h3>
 
           <h4>Get mesheryctl</h4>
-            <p class="platform-desc">Install mesheryctl with <a onclick="displayCode('bash');">Bash</a>, <a onclick="displayCode('brew');">Brew</a>, <a onclick="displayCode('windows');">Scoop</a>, or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.</p>
+            <p class="platform-desc">Install mesheryctl with
+<button type="button" class="install-shortcut" onclick="displayCode('bash'); document.getElementById('bash').focus()">Bash</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('brew'); document.getElementById('brew').focus()">Brew</button>,
+<button type="button" class="install-shortcut" onclick="displayCode('windows'); document.getElementById('windows').focus()">Scoop</button>,
+or <a href="https://github.com/meshery/meshery/releases/latest">download directly</a>.
+</p>
           <h4>Use mesheryctl</h4>
             <div id="start-eks" class="highlight-code">
               <code class="code-box"> mesheryctl system config eks
@@ -2526,7 +2562,7 @@ mesheryctl system start"
 						Run Meshery</a></li>
 				
 				<li><a target="_blank" 
-						href="/integrations
+						href="/integrations/
 " >
 						
 						Integrations</a></li>
@@ -2619,7 +2655,7 @@ mesheryctl system start"
 " class="dockerhub-icon" >
 						
 						
-		<svg height="512px" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="comp_x5F_97-docker"><g><rect height="43.193" width="47.506" x="229.999" y="147.225"/><rect height="42.69" width="47.506" x="229.999" y="199.115"/><rect height="43.193" width="47.506" x="173.869" y="147.225"/><rect height="42.691" width="47.507" x="286.2" y="199.043"/><rect height="43.625" width="47.506" x="229.999" y="94.975"/><rect height="43.193" width="47.505" x="117.738" y="147.225"/><rect height="42.691" width="47.506" x="173.869" y="199.043"/><path d="M476.441,219.095c-10.35-6.972-34.21-9.487-52.537-6.036c-2.371-17.249-12.003-32.27-29.538-45.782l-10.062-6.685    l-6.685,10.062c-13.225,19.98-16.817,52.896-2.658,74.602c-6.252,3.377-18.545,7.978-34.786,7.689H27.757    c-6.252,36.511,4.169,83.945,31.624,116.501c26.663,31.551,66.623,47.579,118.872,47.579c113.124,0,196.851-52.104,236.021-146.76    c15.381,0.288,48.584,0.073,65.618-32.483c1.078-1.797,4.743-9.488,6.107-12.291L476.441,219.095z"/><polygon points="109.186,199.043 109.113,199.043 61.68,199.043 61.68,241.734 109.186,241.734   "/><rect height="42.691" width="47.505" x="117.738" y="199.043"/></g></g><g id="Layer_1"/></svg>
+		<svg viewBox="0 0 1251.74 754.67" xmlns="http://www.w3.org/2000/svg"><path d="M1077.76 0c-75.81 0-137.27 61.46-137.27 137.27C940.48 61.46 879.02 0 803.21 0H629.23v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25V0H223.46C100.04 0 0 100.03 0 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43V264h89.46c84.77 0 153.49-68.72 153.49-153.49V0z"/></svg>
 	
 
 						
